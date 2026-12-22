@@ -31,18 +31,5 @@ function draw(now){const t=now/1000;ctx.fillStyle='#02040a';ctx.fillRect(0,0,W,H
   const a=Math.min(1,on*3)*tw;
   ctx.fillStyle=`rgba(${p.r},${p.g},${p.b},${a})`;
   ctx.fillText(p.ch,p.x*W,p.y*H);}
- // dirigivel parado, frase brilhando
- const bx=W*.30,by=H*.135,bw=W*.52,bh=H*.055;
- ctx.save();ctx.translate(bx,by);
- ctx.fillStyle='rgba(4,8,18,.88)';ctx.strokeStyle='rgba(140,170,220,.5)';ctx.lineWidth=2;
- ctx.beginPath();ctx.ellipse(0,0,bw/2,bh/2,0,0,7);ctx.fill();ctx.stroke();
- ctx.beginPath();ctx.moveTo(bw/2,-bh*.18);ctx.lineTo(bw/2+bw*.07,-bh*.55);ctx.lineTo(bw/2+bw*.07,bh*.55);ctx.lineTo(bw/2,bh*.18);ctx.closePath();ctx.fill();ctx.stroke();
- const glow=.75+.25*Math.sin(t*2.4);
- ctx.shadowColor='rgba(255,220,150,.95)';ctx.shadowBlur=18*glow;
- ctx.fillStyle=`rgba(255,238,200,${glow})`;
- ctx.font='700 '+(W*.052)+'px monospace';
- ctx.fillText('THE WORLD',-bw*.05,-bh*.22);
- ctx.fillText('IS YOURS',-bw*.05,bh*.30);
- ctx.restore();
  requestAnimationFrame(draw);}
 </script></body></html>
