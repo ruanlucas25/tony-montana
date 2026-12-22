@@ -23,7 +23,7 @@ function build(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*
 img.onload=()=>{build();requestAnimationFrame(draw);};
 addEventListener('resize',build);
 function draw(now){const t=now/1000;ctx.fillStyle='#02040a';ctx.fillRect(0,0,W,H);
- const fs=W/150*1.25;ctx.font='700 '+fs+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+ const fs=W/220*1.25;ctx.font='700 '+fs+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
  const reveal=Math.min(1,t/6);
  for(const p of pts){const on=reveal*1.2-p.y; if(on<=0)continue;
   const tw=.82+.18*Math.sin(t*2+p.ph);
